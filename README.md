@@ -372,12 +372,21 @@ python test_basic_functionality.py
 - ✅ 今天/本周日程
 - ✅ 数据库操作
 - ✅ 自然语言创建
+- ✅ 提醒功能完整流程（v1.2.0修复）
 - ✅ 上下文更新
 - ✅ 智能语义搜索
 - ✅ 智能提醒系统
 - ✅ 语音交互管理
 - ✅ 习惯分析
 - ✅ 效率分析
+
+### 最新修复验证 (v1.2.0)
+- **提醒功能测试**: 验证自然语言创建日程时提醒记录正确创建
+  ```bash
+  # 测试用例
+  natural_create_schedule("明天下午3点开会，提前10分钟提醒我准备材料")
+  ```
+- **预期结果**: 创建日程ID和对应的提醒记录，提醒时间计算正确
 
 ## 🚧 开发计划
 
@@ -531,12 +540,20 @@ trends = get_productivity_trends(period_type="month", periods=3)
 
 本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
 
+## 📋 更新日志
+
+查看详细的版本更新历史：
+- 📄 [Release Notes](ReleaseNotes.md) - 完整的版本更新记录
+- 🐛 最新修复 (v1.2.0): 修复提醒功能bug，确保自然语言创建日程时提醒记录正确创建
+- 🚀 功能改进: 优化智能分割逻辑，支持更多自然语言表达
+
 ## 📞 支持
 
 如有问题或建议，请：
-1. 查看 [DESIGN.md](DESIGN.md) 了解详细设计
-2. 运行测试脚本检查环境
-3. 创建 Issue 或 Discussion
+1. 查看 [Release Notes](ReleaseNotes.md) 了解最新更新
+2. 查看 [DESIGN.md](DESIGN.md) 了解详细设计
+3. 运行测试脚本检查环境
+4. 创建 Issue 或 Discussion
 
 ---
 
