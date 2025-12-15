@@ -44,16 +44,11 @@ class ScheduleService:
                 # 直接从schedule_data获取开始时间用于计算提醒时间
                 schedule_start_time = schedule_data.start_time
                 
-                print(f"DEBUG: 准备创建 {len(schedule_data.reminders)} 个提醒")
-                print(f"DEBUG: 日程开始时间: {schedule_start_time}")
-                
                 for reminder_data in schedule_data.reminders:
-                    print(f"DEBUG: 处理提醒数据: {reminder_data}")
                     
                     # 计算具体的提醒时间
                     if 'minutes_before' in reminder_data and schedule_start_time:
                         remind_at = schedule_start_time - timedelta(minutes=reminder_data['minutes_before'])
-                        print(f"DEBUG: 计算出的提醒时间: {remind_at}")
                         
                         reminder_create = ReminderCreate(
                             schedule_id=schedule_id,
@@ -69,15 +64,12 @@ class ScheduleService:
                         )
                     else:
                         # 跳过无效的提醒数据
-                        print(f"DEBUG: 跳过无效提醒数据: {reminder_data}")
                         continue
                     
-                    print(f"DEBUG: 创建提醒对象: {reminder_create}")
                     try:
-                        reminder_id = ReminderOperations.create_reminder(reminder_create)
-                        print(f"DEBUG: 提醒创建成功，ID: {reminder_id}")
+                        ReminderOperations.create_reminder(reminder_create)
                     except Exception as e:
-                        print(f"DEBUG: 提醒创建失败: {e}")
+                        print(f"提醒创建失败: {e}")
             
             # 获取创建的日程
             schedule = ScheduleOperations.get_schedule_by_id(schedule_id)

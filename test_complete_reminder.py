@@ -20,7 +20,7 @@ def test_complete_reminder():
     print()
     
     # 测试：创建一个有提醒的日程
-    test_input = "后天上午10点开会，提前5分钟提醒我"
+    test_input = "下周三上午10点开会，提前5分钟提醒我"
     print(f"📝 测试输入: {test_input}")
     
     result = natural_create_schedule(test_input)

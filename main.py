@@ -2062,15 +2062,59 @@ def _extract_multiple_schedules(text_input: str) -> List[Dict[str, Any]]:
         ]
         
         # 事件关键词
-        event_keywords = ['会议', '吃饭', '出差', '开会', '讨论', '约会', '吃饭']
+        event_keywords = ['会议', '吃饭', '出差', '开会', '讨论', '约会', '接', '客户', '办事', '办事', '学习', '工作', '活动']
         
-        # 按逗号分割作为基础，但先处理特殊情况
-        text = text.replace('6点 半生缘吃饭', '6点半生缘吃饭')
+        # 预处理：将提醒相关的表达合并到前面的日程片段中
+        def preprocess_reminders(text: str) -> str:
+            """预处理，合并提醒表达"""
+            import re
+            
+            # 匹配"提前X分钟/小时提醒我"等模式
+            reminder_pattern = r'[，,]\s*(提前\d+[分钟小时天分][提醒|通知|叫|喊]?(\s*我)?(\s*准备)?)'
+            
+            # 将独立的提醒表达合并到前面的片段
+            # 这里暂时不做处理，让基础分割完成后再合并
+            
+            # 先处理特殊情况
+            text = text.replace('6点 半生缘吃饭', '6点半生缘吃饭')
+            
+            return text
+        
+        text = preprocess_reminders(text)
         base_segments = [seg.strip() for seg in text.split('，') if seg.strip()]
         
-        # 对每个基础片段进行智能二次分割
-        for base_seg in base_segments:
+        # 预处理：检查是否有独立的提醒片段需要合并
+        processed_segments = []
+        i = 0
+        while i < len(base_segments):
+            current_seg = base_segments[i]
+            
+            # 检查是否是独立的提醒片段（以"提前"开头）
+            if (current_seg.startswith('提前') and 
+                i > 0 and 
+                any(reminder_word in current_seg for reminder_word in ['提醒', '通知', '叫', '喊'])):
+                
+                # 合并到前一个片段
+                if processed_segments:  # 确保有前一个片段
+                    processed_segments[-1] = processed_segments[-1] + '，' + current_seg
+                else:
+                    # 如果没有前一个片段，直接添加
+                    processed_segments.append(current_seg)
+            else:
+                processed_segments.append(current_seg)
+            
+            i += 1
+        
+
+        
+        # 对每个处理后的片段进行智能二次分割
+        for base_seg in processed_segments:
             if len(base_seg) <= 20:  # 短片段直接保留
+                segments.append(base_seg)
+                continue
+            
+            # 检查是否包含提醒关键词，如果是，不分割，保持完整
+            if any(reminder_word in base_seg for reminder_word in ['提前', '提醒', '通知', '叫', '喊']):
                 segments.append(base_seg)
                 continue
             
@@ -2137,6 +2181,7 @@ def _extract_multiple_schedules(text_input: str) -> List[Dict[str, Any]]:
                     'priority': parse_result.get('priority'),
                     'category': parse_result.get('category'),
                     'tags': parse_result.get('tags', []),
+                    'reminders': parse_result.get('reminders', []),  # 添加提醒字段
                     'requires_clarification': parse_result.get('requires_clarification', False),
                     'clarification_question': parse_result.get('clarification_question')
                 }
