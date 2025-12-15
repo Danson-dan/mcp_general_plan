@@ -1,0 +1,78 @@
+[project]
+name = "mcp-general-plan"
+version = "0.1.0"
+description = "智能日程管理MCP工具，支持语音交互和AI智能功能"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "mcp[cli]>=1.23.3",
+    "fastmcp>=0.1.0",
+    "pydantic>=2.0.0",
+    "python-dateutil>=2.8.0",
+    "croniter>=1.3.0",
+    "typing-extensions>=4.8.0",
+    "jieba>=0.42.1",
+    "spacy>=3.7.0",
+    "scikit-learn>=1.3.0",
+    "pandas>=2.1.0",
+    "numpy>=1.24.0",
+    "requests>=2.31.0",
+    "geopy>=2.4.0",
+    "timezonefinder>=6.2.0",
+    "schedule>=1.2.0",
+    "apscheduler>=3.10.0",
+]
+
+[project.optional-dependencies]
+voice = [
+    "speechrecognition>=3.10.0",
+    "pyttsx3>=2.90",
+    "pyaudio>=0.2.11",
+    "webrtcvad>=2.0.10",
+]
+ml = [
+    "torch>=2.1.0",
+    "transformers>=4.35.0",
+    "sentence-transformers>=2.2.0",
+]
+integrations = [
+    "google-api-python-client>=2.100.0",
+    "openai>=1.3.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.black]
+line-length = 88
+target-version = ['py314']
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.mypy]
+python_version = "3.14"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--cov=src --cov-report=html --cov-report=term-missing"
